@@ -15,7 +15,7 @@ function SearchBar({
   query: controlledQuery,
   onQueryChange,
   onSearch,
-  placeholder = 'What do you want to do? (e.g. check attendance, pay fees, LMS notes, RMS ticket)...',
+  placeholder = 'What do you want to do? (e.g. attendance, fees, LMS, RMS ticket)...',
   variant = 'compact',
   compact,
   initialQuery = '',
@@ -58,11 +58,11 @@ function SearchBar({
   };
 
   return (
-    <div className={`relative w-full ${isHero ? 'max-w-5xl mx-auto' : 'w-full'}`}>
-      <div className={`relative flex items-center bg-white border-2 border-[var(--color-border)] rounded-2xl sm:rounded-3xl transition-all shadow-md hover:border-[var(--color-primary)]/70 focus-within:border-[var(--color-primary)] focus-within:ring-4 focus-within:ring-[var(--color-primary)]/20 ${isHero ? 'p-2 sm:p-2.5' : 'p-1.5'}`}>
+    <div className={`relative w-full ${isHero ? 'max-w-3xl mx-auto' : 'w-full'}`}>
+      <div className={`relative flex items-center bg-white border border-[var(--color-border)] rounded-2xl transition-all shadow-sm hover:border-[var(--color-primary)]/60 focus-within:border-[var(--color-primary)] focus-within:ring-2 focus-within:ring-[var(--color-primary)]/20 ${isHero ? 'p-1.5 sm:p-2' : 'p-1'}`}>
         <Search
-          className={`shrink-0 text-[var(--color-primary)] ml-3 sm:ml-4 pointer-events-none ${
-            isHero ? 'h-7 w-7 sm:h-8 sm:w-8' : 'h-5 w-5 sm:h-6 sm:w-6'
+          className={`shrink-0 text-[var(--color-primary)] ml-3 pointer-events-none ${
+            isHero ? 'h-5 w-5 sm:h-6 sm:w-6' : 'h-4 w-4'
           }`}
         />
         <input
@@ -72,10 +72,10 @@ function SearchBar({
           onChange={(e) => handleChange(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`w-full bg-transparent border-0 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)]/60 focus:outline-none font-medium ${
+          className={`w-full bg-transparent border-0 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)]/60 focus:outline-none font-normal ${
             isHero
-              ? 'px-4 sm:px-5 py-3 sm:py-4 text-base sm:text-xl'
-              : 'px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base'
+              ? 'px-3 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base'
+              : 'px-2.5 py-1.5 text-sm'
           }`}
         />
 
@@ -83,10 +83,10 @@ function SearchBar({
           <button
             type="button"
             onClick={handleClear}
-            className="shrink-0 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors p-2 rounded-xl hover:bg-gray-100 cursor-pointer mr-1"
+            className="shrink-0 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors p-1.5 rounded-lg hover:bg-gray-100 cursor-pointer mr-1"
             aria-label="Clear search"
           >
-            <X className="h-5 w-5 sm:h-6 sm:w-6" />
+            <X className="h-4 w-4" />
           </button>
         )}
 
@@ -94,11 +94,10 @@ function SearchBar({
           <button
             type="button"
             onClick={() => onSearch(currentQuery)}
-            className="shrink-0 inline-flex items-center gap-2 rounded-xl sm:rounded-2xl bg-[var(--color-primary)] px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg font-black text-white hover:bg-[var(--color-primary-dark)] transition-all shadow-sm cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[var(--color-primary-dark)] transition-all shadow-xs cursor-pointer whitespace-nowrap"
           >
-            <span className="hidden sm:inline">Search Tasks</span>
-            <span className="sm:hidden">Go</span>
-            <ArrowRight className="h-5 w-5" />
+            <span>Search</span>
+            <ArrowRight className="h-4 w-4" />
           </button>
         )}
       </div>
